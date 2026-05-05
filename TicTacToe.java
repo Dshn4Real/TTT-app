@@ -1,27 +1,51 @@
 public class TicTacToe {
 
-    static boolean isHumanTurn = true;
-    static boolean gameOver = false;
+    static char[][] board = {
+            {'X', 'X', 'X'},
+            {'-', 'O', '-'},
+            {'O', '-', '-'}
+    };
 
     public static void main(String[] args) {
 
-        while (!gameOver) {
+        System.out.println(hasWon('X')); // true
+        System.out.println(hasWon('O')); // false
+    }
 
-            if (isHumanTurn) {
-                System.out.println("Human's Turn");
-                // (Later: take input + place move)
-            } else {
-                System.out.println("Computer's Turn");
-                // (Later: computer move)
+    // UC9
+    static boolean hasWon(char symbol) {
+
+        // Check rows
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == symbol &&
+                board[i][1] == symbol &&
+                board[i][2] == symbol) {
+                return true;
             }
-
-            // Simulate condition to stop loop (temporary for UC8)
-            gameOver = true;
-
-            // Switch turn
-            isHumanTurn = !isHumanTurn;
         }
 
-        System.out.println("Game Over");
+        // Check columns
+        for (int i = 0; i < 3; i++) {
+            if (board[0][i] == symbol &&
+                board[1][i] == symbol &&
+                board[2][i] == symbol) {
+                return true;
+            }
+        }
+
+        // Check diagonals
+        if (board[0][0] == symbol &&
+            board[1][1] == symbol &&
+            board[2][2] == symbol) {
+            return true;
+        }
+
+        if (board[0][2] == symbol &&
+            board[1][1] == symbol &&
+            board[2][0] == symbol) {
+            return true;
+        }
+
+        return false;
     }
 }
