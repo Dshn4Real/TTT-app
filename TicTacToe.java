@@ -1,26 +1,22 @@
-import java.util.Random;
-import java.util.Scanner;
-
 public class TicTacToe {
 
     static char[][] board = new char[3][3];
 
-    static boolean isHumanTurn;
-    static char humanSymbol;
-    static char computerSymbol;
-
     public static void main(String[] args) {
 
         initializeBoard();
-        printBoard();
 
-        tossAndAssignSymbols();
-        displayTossResult();
+        int row = 0;
+        int col = 0;
 
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        if (isValidMove(row, col)) {
+            placeMove(row, col, 'X');
+        }
+
+        System.out.println(board[0][0]);
     }
 
+    // Initialize board
     static void initializeBoard() {
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
@@ -29,46 +25,21 @@ public class TicTacToe {
         }
     }
 
-    static void printBoard() {
-        System.out.println("-------------");
-        for (int r = 0; r < 3; r++) {
-            System.out.print("| ");
-            for (int c = 0; c < 3; c++) {
-                System.out.print(board[r][c] + " | ");
-            }
-            System.out.println();
-            System.out.println("-------------");
+    // UC5
+    static boolean isValidMove(int row, int col) {
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
         }
+
+        if (board[row][col] != '-') {
+            return false;
+        }
+
+        return true;
     }
 
-    static void tossAndAssignSymbols() {
-        Random rand = new Random();
-        int toss = rand.nextInt(2);
-
-        if (toss == 0) {
-            isHumanTurn = true;
-            humanSymbol = 'X';
-            computerSymbol = 'O';
-        } else {
-            isHumanTurn = false;
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
-    }
-
-    static void displayTossResult() {
-        if (isHumanTurn) {
-            System.out.println("\nYou won the toss!");
-        } else {
-            System.out.println("\nComputer won the toss!");
-        }
-        System.out.println("You: " + humanSymbol + " | Computer: " + computerSymbol);
-    }
-
-    // UC3
-    static int getUserSlot() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter slot (1-9): ");
-        return sc.nextInt();
+    // UC6
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
