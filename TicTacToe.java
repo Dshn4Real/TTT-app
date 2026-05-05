@@ -1,27 +1,46 @@
 public class TicTacToe {
 
-    static boolean isHumanTurn = true;
-    static boolean gameOver = false;
+    static char[][] board = new char[3][3];
 
     public static void main(String[] args) {
 
-        while (!gameOver) {
+        initializeBoard();
 
-            if (isHumanTurn) {
-                System.out.println("Human's Turn");
-                // (Later: take input + place move)
-            } else {
-                System.out.println("Computer's Turn");
-                // (Later: computer move)
+        // Fill board completely to test draw
+        board[0][0] = 'X';
+        board[0][1] = 'O';
+        board[0][2] = 'X';
+        board[1][0] = 'X';
+        board[1][1] = 'O';
+        board[1][2] = 'O';
+        board[2][0] = 'O';
+        board[2][1] = 'X';
+        board[2][2] = 'X';
+
+        System.out.println(isDraw()); // true
+    }
+
+    // Initialize board with '-'
+    static void initializeBoard() {
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                board[r][c] = '-';
             }
+        }
+    }
 
-            // Simulate condition to stop loop (temporary for UC8)
-            gameOver = true;
+    // UC10
+    static boolean isDraw() {
 
-            // Switch turn
-            isHumanTurn = !isHumanTurn;
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+
+                if (board[r][c] == '-') {
+                    return false; // still empty space
+                }
+            }
         }
 
-        System.out.println("Game Over");
+        return true; // no empty cells → draw
     }
 }
